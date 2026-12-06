@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <div>
+    <h1>Upload a receipt or invoice PDF</h1>
+    <p>Paper Trail extracts merchant, date, line items, taxes, and totals into a searchable record with JSON export.</p>
+  </div>
+  <form class="upload" action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="application/pdf" required>
+    <button type="submit">Parse PDF</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Recent documents</h2>
+  {% if documents %}
+  <table>
+    <thead><tr><th>Uploaded</th><th>File</th><th>Merchant</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+    {% for doc in documents %}
+      <tr>
+        <td>{{ doc.uploaded_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ doc.filename }}</td>
+        <td>{{ doc.merchant or '—' }}</td>
+        <td>{{ doc.currency }} {{ '%.2f'|format(doc.total) if doc.total is not none else '—' }}</td>
+        <td><a href="/documents/{{ doc.id }}">View</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No documents yet. Generate a sample with <code>python scripts/create_sample_pdf.py</code> and upload it.</p>
+  {% endif %}
+</section>
+{% endblock %}

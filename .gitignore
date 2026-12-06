@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+paper_trail.db
+uploads/
+sample_receipt.pdf
+.pytest_cache/
+.DS_Store
